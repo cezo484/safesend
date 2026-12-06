@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https: http://localhost:* http://127.0.0.1:*; base-uri 'none'; form-action 'none'; frame-ancestors 'none'">
+  <title>SafeSend — Check before you send</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="shell">
+    <section class="hero" aria-labelledby="title">
+      <img class="logo" src="assets/logo.png" alt="SafeSend send mark">
+      <div>
+        <p class="eyebrow">Robinhood Chain pre-send checker</p>
+        <h1 id="title">SafeSend</h1>
+        <p class="sub">Check address, network and amount before you send. Read-only RPC only: no wallet, no signature, no transaction.</p>
+      </div>
+    </section>
+
+    <section class="grid" aria-label="SafeSend checker">
+      <form id="checkForm" class="card" autocomplete="off">
+        <label>
+          Network
+          <select id="networkId" name="networkId"></select>
+        </label>
+        <label>
+          Custom RPC URL
+          <input id="rpcUrl" name="rpcUrl" type="url" inputmode="url" placeholder="Leave empty to use the selected network RPC">
+        </label>
+        <label>
+          Sender address
+          <input id="sender" name="sender" type="text" spellcheck="false" placeholder="0x... optional, used only for balance checks">
+        </label>
+        <label>
+          Recipient address
+          <input id="recipient" name="recipient" type="text" spellcheck="false" placeholder="0x..." required>
+        </label>
+        <label>
+          Recipient confirmation
+          <input id="recipientConfirm" name="recipientConfirm" type="text" spellcheck="false" placeholder="Paste the recipient again from the trusted source">
+        </label>
+        <label class="check-row">
+          <input id="trustedSourceConfirmed" name="trustedSourceConfirmed" type="checkbox">
+          <span>I compared the full recipient address with a trusted source.</span>
+        </label>
+        <label>
+          Token contract address
+          <input id="token" name="token" type="text" spellcheck="false" placeholder="Optional ERC-20 contract; empty means native token">
+        </label>
+        <label>
+          Amount
+          <input id="amount" name="amount" type="text" inputmode="decimal" placeholder="0.01" required>
+        </label>
+        <div class="actions">
+          <button type="submit">Run SafeSend check</button>
+          <button type="button" id="exampleBtn" class="secondary">Fill example</button>
+        </div>
+        <p class="note">SafeSend never asks for a seed phrase, private key, password or signature. RPC calls are read-only.</p>
+      </form>
+
+      <section class="card result" aria-live="polite" aria-labelledby="resultTitle">
+        <div class="result-head">
+          <div>
+            <p class="eyebrow">Result</p>
+            <h2 id="resultTitle">Not checked yet</h2>
+          </div>
+          <div id="score" class="score">--</div>
+        </div>
+        <p id="statusLine" class="status">Enter a recipient and amount, then run the check.</p>
+        <ul id="checks" class="checks"></ul>
+        <label class="summary-label" for="summary">Copyable summary</label>
+        <textarea id="summary" readonly rows="10" placeholder="The checked summary will appear here."></textarea>
+        <div class="actions">
+          <button type="button" id="copyBtn" class="secondary">Copy summary</button>
+          <a id="explorerLink" class="button secondary hidden" target="_blank" rel="noopener noreferrer">Open recipient in explorer</a>
+        </div>
+      </section>
+    </section>
+
+    <section class="card cover-card" aria-label="SafeSend cover">
+      <img src="assets/cover.png" alt="SafeSend cover: Check before you send">
+    </section>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
